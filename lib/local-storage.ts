@@ -1,4 +1,4 @@
-import type { z, ZodTypeAny } from "zod";
+import type { z } from "zod";
 import { errorResult, okResult, type Result } from "@/lib/result";
 
 export const saveToLocalStorage = <T>(key: string, data: T) => {
@@ -12,7 +12,7 @@ export const saveToLocalStorage = <T>(key: string, data: T) => {
   }
 };
 
-export const loadFromLocalStorage = <T extends ZodTypeAny>(
+export const loadFromLocalStorage = <T extends z.ZodType>(
   key: string,
   schema: T,
 ): Result<z.infer<T>> => {

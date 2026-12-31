@@ -2,7 +2,6 @@ import { type Category } from "./game-board";
 
 interface ScoreCellProps {
   category: Category;
-  player: string;
   score: number | null;
   isCurrentPlayer: boolean;
   onCategorySelect: (category: string) => void;

@@ -24,7 +24,6 @@ export const ScoreRow = ({
       <ScoreCell
         key={`${player}-${category.id}`}
         category={category}
-        player={player}
         score={scores[player]?.[category.id]}
         isCurrentPlayer={player === currentPlayer}
         onCategorySelect={onCategorySelect}

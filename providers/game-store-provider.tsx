@@ -4,13 +4,13 @@ import { type ReactNode, createContext, useState, useContext } from "react";
 import { useStore } from "zustand";
 import { type GameStore, createGameStore } from "@/lib/game-store";
 
-export type GameStoreApi = ReturnType<typeof createGameStore>;
+type GameStoreApi = ReturnType<typeof createGameStore>;
 
-export const GameStoreContext = createContext<GameStoreApi | undefined>(
+const GameStoreContext = createContext<GameStoreApi | undefined>(
   undefined,
 );
 
-export interface GameStoreProviderProps {
+interface GameStoreProviderProps {
   children: ReactNode;
 }
 

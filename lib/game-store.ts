@@ -2,21 +2,21 @@ import { createStore } from "zustand/vanilla";
 import { immer } from "zustand/middleware/immer";
 import { persist } from "zustand/middleware";
 
-export type GameState =
+type GameState =
   | "landing-page"
   | "history-stats"
   | "game-init"
   | "game-running"
   | "game-over";
 
-export type LastMove = {
+type LastMove = {
   player: string;
   category: string;
   score: number;
   previousPlayerIndex: number;
 };
 
-export type GameStoreState = {
+type GameStoreState = {
   gameState: GameState;
   players: string[];
   scores: Record<string, Record<string, number | null>>;
@@ -28,7 +28,7 @@ export type GameStoreState = {
   diceEnabled: boolean;
 };
 
-export type GameStateActions = {
+type GameStateActions = {
   setGameState: (state: GameState) => void;
   setPlayers: (players: string[]) => void;
   setScores: (scores: Record<string, Record<string, number | null>>) => void;
@@ -52,7 +52,7 @@ export type GameStateActions = {
 
 export type GameStore = GameStoreState & GameStateActions;
 
-export const initialGameState: GameStoreState = {
+const initialGameState: GameStoreState = {
   gameState: "landing-page",
   players: [],
   scores: {},
